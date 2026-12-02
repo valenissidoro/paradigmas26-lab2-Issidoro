@@ -35,9 +35,7 @@ object Formatters {
         s"Post: ${postTitle}\n sin entidades detectadas"}
         else{
           val text = entities.map(entity => entity.describe).mkString("\n  ")
-          s"""Post: ${postTitle}
-              Entidades detectadas:
-              ${text}"""
+          s"Post: ${postTitle}\n Entidades detectadas: \n ${text}"
         }
 
   }
