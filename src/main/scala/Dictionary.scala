@@ -38,18 +38,28 @@ object Dictionary {
    *
    */
   def loadFromFile(filePath: String, entityType: String): List[NamedEntity] = {
-    val content:List[String] = FileIO.readLines(filePath)
-    val lines = content.map{ line =>
-      entityType match {
-        case "Person" => new Person(line)
-        case "Organization" => new Organization(line)
-        case "University" => new University(line)
-        case "Place" => new Place(line)
-        case "Technology" => new Technology(line)
-        case "ProgrammingLanguage" => new ProgrammingLanguage(line)
-        case _ => throw new IllegalArgumentException("EntityType no soportado")
-      }}
-    lines
+    try {
+      val content:List[String] = FileIO.readLines(filePath)
+      val lines = content.map{ line =>
+        entityType match {
+          case "Person" => new Person(line)
+          case "Organization" => new Organization(line)
+          case "University" => new University(line)
+          case "Place" => new Place(line)
+          case "Technology" => new Technology(line)
+          case "ProgrammingLanguage" => new ProgrammingLanguage(line)
+          case _ => throw new IllegalArgumentException("EntityType no soportado")
+        }}
+      lines
+    }
+
+    catch {
+      case e: FileNotFoundException => println("No se encontro el archivo")
+      List()
+      
+      case e: Exception => println("Fallo al leer el archivo")
+      List()
+    }
   }
 
   /**
@@ -61,7 +71,7 @@ object Dictionary {
    *
    */
   def loadAll(): List[NamedEntity] = {
-    
+
     val sources = List(
       ("data/people.txt", "Person"),
       ("data/universities.txt", "University"),
