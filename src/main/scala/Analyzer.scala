@@ -35,7 +35,8 @@ object Analyzer {
    *                  )
    */
   def detectEntities(text: String, dictionary: List[NamedEntity]): List[NamedEntity] = {
-    ???
+    val entities = dictionary.filter(entity => text.contains(entity.text))      //Como NamedEntity se definio con val:text, text es un getter publico
+    entities
   }
 
   /**
@@ -60,6 +61,6 @@ object Analyzer {
    *                 )
    */
   def countByType(entities: List[NamedEntity]): Map[String, Int] = {
-    ???
+    
   }
 }
