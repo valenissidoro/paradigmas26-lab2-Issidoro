@@ -31,7 +31,15 @@ object Formatters {
    *   Si no se detectaron entidades, mostrar un mensaje indicándolo.
    */
   def formatNERResult(postTitle: String, entities: List[NamedEntity]): String = {
-    ???
+      if(entities.isEmpty){
+        s"Post: ${postTitle}\n sin entidades detectadas"}
+        else{
+          val text = entities.map(entity => entity.describe).mkString("\n  ")
+          s"""Post: ${postTitle}
+              Entidades detectadas:
+              ${text}"""
+        }
+
   }
 
   /**
