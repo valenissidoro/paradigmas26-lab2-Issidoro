@@ -38,7 +38,18 @@ object Dictionary {
    *
    */
   def loadFromFile(filePath: String, entityType: String): List[NamedEntity] = {
-    ???
+    val content:List[String] = FileIO.readLines(filePath)
+    val lines = content.map{ line =>
+      entityType match {
+        case "Person" => new Person(line)
+        case "Organization" => new Organization(line)
+        case "University" => new University(line)
+        case "Place" => new Place(line)
+        case "Technology" => new Technology(line)
+        case "ProgrammingLanguage" => new ProgrammingLanguage(line)
+        case _ => throw new IllegalArgumentException("EntityType no soportado")
+      }}
+    lines
   }
 
   /**
