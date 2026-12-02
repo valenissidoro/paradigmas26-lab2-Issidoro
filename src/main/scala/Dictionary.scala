@@ -61,6 +61,14 @@ object Dictionary {
    *
    */
   def loadAll(): List[NamedEntity] = {
-    ???
+    
+    val sources = List(
+      ("data/people.txt", "Person"),
+      ("data/universities.txt", "University"),
+      ("data/languages.txt", "ProgrammingLanguage"),
+      ("data/organizations.txt", "Organization"),
+      ("data/places.txt", "Place")
+    )
+  sources.flatMap { case (path, entityType) => loadFromFile(path, entityType) }   //Case me desarma la tupla
   }
 }
