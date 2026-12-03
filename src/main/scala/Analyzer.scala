@@ -61,6 +61,8 @@ object Analyzer {
    *                 )
    */
   def countByType(entities: List[NamedEntity]): Map[String, Int] = {
-    
+    val groupMap = entities.groupBy(entity => entity.entityType)
+    val result = groupMap.map{ case (entityType, list) => (entityType, list.length)}
+    result
   }
 }
