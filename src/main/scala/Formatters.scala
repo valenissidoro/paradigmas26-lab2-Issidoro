@@ -57,6 +57,8 @@ object Formatters {
    *     University: 2
    */
   def formatEntityStats(counts: Map[String, Int]): String = {
-    ???
+    val orderedCounts = counts.toSeq.sortBy{case (string, int) => -int}
+    val sortedResult = orderedCounts.map{case (entityType, count) => s"${entityType}: ${count}"}.mkString("\n")
+    sortedResult
   }
 }
